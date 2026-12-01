@@ -1,0 +1,11 @@
+out/
+*.mp4
+*.m4a
+*.webm
+frames/
+gameplay/
+verify/
+assets/
+freeze.png
+concat.txt
+render_frames.py

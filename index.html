@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STAR CATCHER — one prompt, one game</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #070714; height: 100%; overflow: hidden;
+    font-family: "Segoe UI", system-ui, sans-serif; }
+  #wrap { position: relative; width: 100vw; height: 100vh; }
+  canvas { display: block; width: 100%; height: 100%; }
+  #hud { position: absolute; top: 18px; left: 0; right: 0; display: flex;
+    justify-content: space-between; padding: 0 28px; pointer-events: none;
+    color: #fff; font-weight: 800; font-size: 28px; text-shadow: 0 0 12px #7b5cff; }
+  #hud .lives { color: #ff5c8a; text-shadow: 0 0 12px #ff5c8a; }
+  #hud .combo { color: #ffd23e; text-shadow: 0 0 12px #ffd23e; }
+  #banner { position: absolute; top: 42%; left: 0; right: 0; text-align: center;
+    color: #fff; pointer-events: none; }
+  #banner h1 { margin: 0; font-size: 64px; letter-spacing: 6px;
+    color: #ffd23e; text-shadow: 0 0 24px #ff9d00, 0 0 60px #ff5c8a; }
+  #banner p { font-size: 24px; color: #b9b3ff; margin: 12px 0 0; }
+  #over { position: absolute; inset: 0; display: none; align-items: center;
+    justify-content: center; flex-direction: column; background: rgba(7,7,20,.72);
+    color: #fff; text-align: center; }
+  #over h2 { font-size: 56px; margin: 0; color: #ff5c8a; text-shadow: 0 0 24px #ff5c8a; }
+  #over .final { font-size: 34px; margin: 16px 0 8px; }
+  #over .best { font-size: 20px; color: #b9b3ff; }
+  #over button { margin-top: 28px; font-size: 24px; font-weight: 800; padding: 14px 42px;
+    border: none; border-radius: 999px; cursor: pointer; color: #191419;
+    background: linear-gradient(90deg, #ffd23e, #ff5c8a); box-shadow: 0 0 24px #ff5c8a; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game"></canvas>
+  <div id="hud">
+    <span id="score">SCORE 0</span>
+    <span class="combo" id="combo"></span>
+    <span class="lives" id="lives">♥ ♥ ♥</span>
+  </div>
+  <div id="banner">
+    <h1>★ STAR CATCHER ★</h1>
+    <p>Move with mouse or ← → &nbsp;·&nbsp; Catch stars, dodge bombs</p>
+  </div>
+  <div id="over">
+    <h2>GAME OVER</h2>
+    <div class="final" id="finalScore"></div>
+    <div class="best" id="bestScore"></div>
+    <button id="restart">PLAY AGAIN ↻</button>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
